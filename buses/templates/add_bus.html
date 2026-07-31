@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Bus</title>
+</head>
+<body>
+
+    <h2>Add New Bus</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Bus Number:</label><br>
+        <input type="text" name="bus_number" required><br><br>
+
+        <label>Route:</label><br>
+        <input type="text" name="route" required><br><br>
+
+        <label>Driver Name:</label><br>
+        <input type="text" name="driver_name" required><br><br>
+
+        <label>Capacity:</label><br>
+        <input type="text" name="capacity" required><br><br>
+
+        <input type="submit" value="Save Bus">
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Buses</title>
+</head>
+<body>
+
+<h2>Bus List</h2>
+
+<p>
+    Welcome, <b>{{ user.username }}</b>
+</p>
+
+<a href="{% url 'logout' %}">Logout</a>
+
+<br><br>
+
+<a href="{% url 'add_bus' %}">Add New Bus</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Sl. No.</th>
+        <th>Bus Number</th>
+        <th>Route</th>
+        <th>Driver Name</th>
+        <th>Capacity</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for bus in buses %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ bus.bus_number }}</td>
+        <td>{{ bus.route }}</td>
+        <td>{{ bus.driver_name }}</td>
+        <td>{{ bus.capacity }}</td>
+        <td>
+            <a href="{% url 'edit_bus' bus.id %}">Edit</a>
+        </td>
+        <td>
+            <a href="{% url 'delete_bus' bus.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No buses available.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
